@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Macro Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Focus Macro Dashboard</h1>
+    <p>Atualizações históricas e recorrentes do Boletim Focus (BCB)</p>
+    <div class="controls">
+      <button id="refreshBtn">Atualizar dados</button>
+      <span id="lastUpdate">Última atualização: carregando...</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="historico">
+      <h2>1) Histórico do Boletim Focus</h2>
+      <p class="subtitle">Linha do tempo dos últimos boletins com links para PDF.</p>
+      <ul id="bulletinList"></ul>
+    </section>
+
+    <section class="card" id="leitura">
+      <h2>2) Leitura Macro</h2>
+      <div class="grid two">
+        <div>
+          <h3>Consenso Focus (exemplo de framework)</h3>
+          <table>
+            <thead>
+              <tr><th>Indicador</th><th>2026</th><th>2027</th><th>Tendência</th></tr>
+            </thead>
+            <tbody id="macroTable"></tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Insights automáticos</h3>
+          <ul id="insightsList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="asset-allocation">
+      <h2>3) Motor de Asset Allocation (Endowment)</h2>
+      <p class="subtitle">Regra inicial baseada em inflação, crescimento e juros esperados no Focus.</p>
+      <table>
+        <thead>
+          <tr><th>Classe</th><th>Peso estratégico</th><th>Peso tático</th><th>Comentário</th></tr>
+        </thead>
+        <tbody id="allocationTable"></tbody>
+      </table>
+    </section>
+
+    <section class="card" id="rebalanceamento">
+      <h2>4) Tactical Rebalancing</h2>
+      <p id="rebalanceSignal">Carregando sinal...</p>
+      <ul>
+        <li>Se desvio de inflação anual &gt; 0,30 p.p., aumenta proteção inflacionária.</li>
+        <li>Se crescimento esperado desacelera, reduz risco cíclico.</li>
+        <li>Se juros reais esperados sobem, eleva caixa e pós-fixado.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="framework-decisao">
+      <h2>5) Framework de Decisão</h2>
+      <ol>
+        <li>Baixar e versionar automaticamente o PDF mais recente do Focus.</li>
+        <li>Extrair variáveis macro prioritárias (IPCA, Selic, PIB, câmbio).</li>
+        <li>Comparar com janela histórica (4, 12 e 26 semanas).</li>
+        <li>Gerar sinais para revisão tática e registrar decisão do comitê.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    Fonte oficial: <a href="https://www.bcb.gov.br/publicacoes/focus" target="_blank" rel="noreferrer">Banco Central do Brasil - Focus</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
